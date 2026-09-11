@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <base target="_top">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Esteamulab Certificate Automation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-blue": "#034ea2",
+                        "primary-green": "#20A956",
+                        "primary-purple": "#9A5AA4",
+                        "surface": "#ffffff",
+                        "surface-container": "#f3f4f6",
+                        "outline-variant": "#e5e7eb",
+                        "on-surface": "#111827",
+                        "on-surface-variant": "#4b5563"
+                    },
+                    fontFamily: {
+                        "body": ["Geist", "sans-serif"],
+                        "headline": ["Sora", "sans-serif"],
+                        "mono": ["Geist Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Geist', sans-serif; background-color: #f9fafb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .sleek-input { border: 1px solid #e5e7eb; border-radius: 0.5rem; transition: all 0.2s; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .sleek-input:focus { outline: none; border-color: #0076B6; box-shadow: 0 0 0 3px rgba(0, 118, 182, 0.1); }
+        .btn-tactile { border-radius: 0.5rem; transition: all 0.15s ease; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .btn-tactile:active { transform: translateY(1px); box-shadow: none; }
+        .btn-outline { background-color: #ffffff; color: #4b5563; border: 1px solid #d1d5db; }
+        .btn-outline:hover { background-color: #f9fafb; color: #111827; border-color: #9ca3af; }
+        .btn-primary { background-color: #0076B6; color: #ffffff; border: 1px solid #005a8c; }
+        .btn-primary:hover { background-color: #00659c; }
+        #status-area.hidden, #manage-section.hidden { display: none; }
+    </style>
+</head>
+<body class="text-on-surface h-screen flex flex-col w-full max-w-[300px] mx-auto overflow-x-hidden">
+
+    <header class="border-b border-outline-variant bg-surface sticky top-0 z-10 flex flex-col items-center justify-center shadow-sm p-4">
+        <img class="w-full h-auto object-contain transition-all duration-300" alt="Esteamulab Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHVlzPfQWqOkkWiNn19odMDTxvoFhv_IqmvtbyFeU69fe7qTQyO9ITgB78PrQNxb260cAGwlLtESfr1c1wKhqLd4lZ-XvajsZD455rX4KbReziwx3ZVOsBXzz09OZ_ahr4ddbA7VQ4sZKFoEagOsccfKK-VQUPi5UU6xq9gFtBUfOPx99CpQ6JyPSra9l8yPmaDWQPrMeCqOXy2AUDlKHN4LIOfLE5DxXmK97B6i1ILmN96n85qp-W0trTHKu-6yg_grU">
+    </header>
+
+    <main class="flex-1 p-4 flex flex-col gap-4 overflow-y-auto bg-surface-container">
+        
+        <div>
+            <div class="flex justify-between items-center mb-1 px-1">
+                <h2 class="text-sm font-semibold text-primary-purple uppercase tracking-wider">Certificados</h2>
+                <button onclick="toggleManage()" class="text-[11px] text-primary-blue hover:underline font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">settings</span> Gerenciar
+                </button>
+            </div>
+            
+            <div class="space-y-2 bg-surface p-4 rounded-xl shadow-sm border border-outline-variant relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-blue via-primary-green to-primary-purple"></div>
+                <div class="relative">
+                    <select class="w-full sleek-input bg-surface text-sm p-2.5 appearance-none pr-10 text-on-surface cursor-pointer" id="oficina-select">
+                        <option disabled selected value="">Carregando oficinas...</option>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">unfold_more</span>
+                </div>
+            </div>
+
+            <div id="manage-section" class="hidden mt-2 p-3 bg-surface border border-outline-variant rounded-xl shadow-sm space-y-2">
+                <input type="text" id="nova-oficina" placeholder="Nome da nova oficina" class="sleek-input w-full text-xs p-2">
+                <div class="flex gap-2">
+                    <button onclick="addOficina()" class="btn-primary flex-1 py-1.5 text-xs font-semibold rounded btn-tactile">Adicionar</button>
+                    <button onclick="removeOficina()" class="bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 flex-1 py-1.5 text-xs font-semibold rounded btn-tactile" title="Exclui a oficina selecionada no menu acima">Excluir</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-3 mt-2">
+            <button class="w-full btn-tactile btn-outline py-2.5 px-3 text-sm font-medium flex items-center justify-center gap-2" id="btn-aplicar" onclick="aplicarEmLote()">
+                <span class="material-symbols-outlined text-[18px] text-primary-green">library_add_check</span>
+                1. Aplicar a todos
+            </button>
+            <button class="w-full btn-tactile btn-primary py-2.5 px-3 text-sm font-semibold flex items-center justify-center gap-2" id="btn-enviar" onclick="iniciarEnvio()">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+                2. Gerar e Enviar
+            </button>
+            <div class="hidden min-h-[40px] rounded-lg p-2 text-xs flex items-center gap-2 transition-all duration-300" id="status-area"></div>
+        </div>
+    </main>
+
+    <script>
+        function showStatus(type, message) {
+            const statusArea = document.getElementById('status-area');
+            statusArea.classList.remove('hidden');
+            let icon = 'info', colorClass = 'text-gray-700', bgClass = 'bg-gray-100', borderClass = 'border border-gray-200';
+            if (type === 'success') { icon = 'check_circle'; colorClass = 'text-green-700'; bgClass = 'bg-green-50'; borderClass = 'border-green-200'; } 
+            else if (type === 'error') { icon = 'error'; colorClass = 'text-red-700'; bgClass = 'bg-red-50'; borderClass = 'border-red-200'; } 
+            else if (type === 'loading') { icon = 'hourglass_empty'; colorClass = 'text-blue-700'; bgClass = 'bg-blue-50'; borderClass = 'border-blue-200'; }
+            statusArea.className = `min-h-[40px] rounded-lg p-2 text-xs flex items-center gap-2 transition-all duration-300 ${bgClass} ${colorClass} border ${borderClass}`;
+            statusArea.innerHTML = `<span class="material-symbols-outlined text-[16px] min-w-[16px]">${icon}</span> <span class="font-medium">${message}</span>`;
+        }
+
+        function travarInterface(travar) {
+            document.querySelectorAll('button, select, input').forEach(el => el.disabled = travar);
+        }
+
+        function renderizarSelect(oficinas) {
+            const select = document.getElementById('oficina-select');
+            select.innerHTML = '<option disabled selected value="">-- Selecione uma oficina --</option>';
+            oficinas.forEach(of => {
+                select.innerHTML += `<option value="${of}">${of}</option>`;
+            });
+        }
+ 
+        window.onload = function() {
+            google.script.run
+                .withSuccessHandler(renderizarSelect)
+                .withFailureHandler(err => showStatus('error', 'Falha ao carregar lista.'))
+                .obterOficinas();
+        };
+
+        function toggleManage() {
+            const section = document.getElementById('manage-section');
+            section.classList.toggle('hidden');
+        }
+
+        function addOficina() {
+            const input = document.getElementById('nova-oficina');
+            const nome = input.value;
+            if(!nome) return showStatus('error', 'Digite um nome para adicionar.');
+            
+            travarInterface(true);
+            showStatus('loading', 'Adicionando...');
+            google.script.run
+                .withSuccessHandler(oficinas => {
+                    renderizarSelect(oficinas);
+                    input.value = '';
+                    showStatus('success', 'Oficina cadastrada!');
+                    travarInterface(false);
+                })
+                .withFailureHandler(err => { showStatus('error', err.message); travarInterface(false); })
+                .adicionarOficina(nome);
+        }
+
+        function removeOficina() {
+            const nome = document.getElementById('oficina-select').value;
+            if(!nome) return showStatus('error', 'Selecione uma oficina no menu para excluir.');
+            if(!confirm(`Tem certeza que deseja excluir "${nome}"?`)) return;
+
+            travarInterface(true);
+            showStatus('loading', 'Excluindo...');
+            google.script.run
+                .withSuccessHandler(oficinas => {
+                    renderizarSelect(oficinas);
+                    showStatus('success', 'Oficina removida!');
+                    travarInterface(false);
+                })
+                .withFailureHandler(err => { showStatus('error', err.message); travarInterface(false); })
+                .removerOficina(nome);
+        }
+
+        function aplicarEmLote() {
+            const oficina = document.getElementById('oficina-select').value;
+            if(!oficina) return showStatus('error', 'Selecione uma oficina primeiro.');
+            travarInterface(true);
+            showStatus('loading', 'Atualizando planilha...');
+            google.script.run
+                .withSuccessHandler(res => { showStatus('success', res); travarInterface(false); })
+                .withFailureHandler(err => { showStatus('error', err.message); travarInterface(false); })
+                .aplicarOficinaEmLote(oficina);
+        }
+
+        function iniciarEnvio() {
+            const oficina = document.getElementById('oficina-select').value;
+            if(!oficina) return showStatus('error', 'Selecione uma oficina primeiro.');
+            if(!confirm(`Enviar certificados para a turma: ${oficina}?`)) return;
+            travarInterface(true);
+            showStatus('loading', 'Gerando PDFs...');
+            google.script.run
+                .withSuccessHandler(res => { showStatus('success', res); travarInterface(false); })
+                .withFailureHandler(err => { showStatus('error', err.message); travarInterface(false); })
+                .enviarCertificados(oficina);
+        }
+    </script>
+</body>
+</html>
