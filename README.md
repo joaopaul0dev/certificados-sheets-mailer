@@ -1,6 +1,6 @@
 # Automação de certificados eSTEAMuLab
 
-Projeto Academico desenvolvido pra oficians do laboratorio EsteamuLab em Google Apps Script que organiza inscrições no Google Sheets, gera certificados em PDF a partir de um modelo do Google Slides e envia cada certificado por e-mail. A automação é controlada por um painel lateral aberto diretamente na planilha.
+Projeto desenvolvido pra automatizar o envio de certificação das oficians do laboratorio EsteamuLab, anteriomente feito manual,  Google Apps Script que organiza inscrições no Google Sheets, gera certificados em PDF a partir de um modelo do Google Slides e envia cada certificado por e-mail. A automação é controlada por um painel lateral aberto diretamente na planilha.
 
 ## Visão geral
 
