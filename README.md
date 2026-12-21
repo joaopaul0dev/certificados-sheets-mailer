@@ -106,7 +106,7 @@ Antes de instalar o script:
 Para tentar novamente uma linha com erro, corrija a causa e deixe o status vazio ou altere-o para um valor que contenha `pendente`.
 
 ## Observações
-1
+
 - Cada registro é processado individualmente. Uma falha em uma linha é registrada no status e não interrompe o restante do lote.
 - Verifique os IDs do modelo e da pasta, os marcadores no Slides, os endereços de e-mail e as permissões concedidas ao Apps Script.
 - O processamento usa a **aba ativa** no momento da execução; confirme que a aba correta está aberta antes de iniciar.
